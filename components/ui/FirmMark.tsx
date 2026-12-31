@@ -63,7 +63,8 @@ export function FirmMark({
     </span>
   )
 
-  if (!linked) return <div className="shrink-0">{mark}</div>
+  // No website yet (a fund whose firm is still unnamed): nothing to link to.
+  if (!linked || !FIRM_WEBSITE) return <div className="shrink-0">{mark}</div>
 
   return (
     <a

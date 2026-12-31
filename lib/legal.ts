@@ -65,7 +65,7 @@ export const DISCLAIMER_PATH = '/disclaimer'
  * swap is still one file, and adding a fund is one more profile rather than a
  * fork of the whole funnel.
  */
-export type FirmId = 'johnson' | 'weitz'
+export type FirmId = 'johnson' | 'weitz' | 'pending'
 
 type FirmProfile = {
   name: string
@@ -181,7 +181,42 @@ const WEITZ: FirmProfile = {
   awaitingApproval: true,
 }
 
-const PROFILES: Record<FirmId, FirmProfile> = { johnson: JOHNSON, weitz: WEITZ }
+/**
+ * Placeholder for a new fund whose firm has not been named yet.
+ *
+ * Per Andrew on 2026-12-31: a new client and fund is coming, the firm is not
+ * known, and the site should be stood up now and pointed at its domain later.
+ * Nothing here is invented. The name says plainly that the firm is still to be
+ * confirmed, and every other field is empty, so the footer shows no address,
+ * licensure or policy line rather than a guess.
+ *
+ * Not for paid traffic. An attorney advertisement has to identify the firm
+ * responsible for it, and this one cannot yet. Replace this with a real profile
+ * (and a new FirmId) before any ad points at it. Draft mode keeps it out of
+ * search in the meantime.
+ *
+ * The deployment using it should also leave NEXT_PUBLIC_TYPEFORM_LIVE_ID unset
+ * until the new client's own intake form exists. The embed then shows a
+ * "not configured" box instead of sending this fund's leads into another
+ * client's survey.
+ */
+const PENDING: FirmProfile = {
+  name: 'Participating law firm (to be confirmed)',
+  addressLines: [],
+  phone: '',
+  email: null,
+  licensure: null,
+  website: '',
+  policyUrl: null,
+  practiceNotice:
+    'This advertising is seen across the United States. The participating firm\'s lawyers are not admitted in every state, and whether the firm can take on a particular matter depends on where you are and is decided by the firm after review.',
+  stateNotice: null,
+  logoSrc: null,
+  logoSrcLight: null,
+  awaitingApproval: true,
+}
+
+const PROFILES: Record<FirmId, FirmProfile> = { johnson: JOHNSON, weitz: WEITZ, pending: PENDING }
 
 /**
  * NEXT_PUBLIC_ so the value is inlined into client bundles as well as server

@@ -73,7 +73,7 @@ export function Footer() {
           {FIRM_ADDRESS_LINES.map((line) => (
             <p key={line}>{line}</p>
           ))}
-          <p>{FIRM_PHONE}</p>
+          {FIRM_PHONE && <p>{FIRM_PHONE}</p>}
         </div>
 
         <p>
